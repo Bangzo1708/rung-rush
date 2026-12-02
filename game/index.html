@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rung Rush — a word-ladder sprint</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">RUNG RUSH <span>word-ladder sprint</span></div>
+    <div class="stats">
+      <div class="stat">SCORE <b id="score">0</b></div>
+      <div class="stat">BEST <b id="best">0</b></div>
+      <div class="stat">LADDER <b id="ladderNo">1/5</b></div>
+      <div class="timer"><div id="timerBar"></div><b id="timerText">3:00</b></div>
+    </div>
+  </header>
+  <main>
+    <aside id="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Climb:</b> each guess is a real word that changes <b>exactly ONE letter</b> of the word you stand on.</li>
+        <li><b>Reach the target</b> at the top before the 3-minute clock runs out. Five ladders, one game.</li>
+        <li><b>Golden rung:</b> halfway up, a rung locks — your next word must hold the golden letter. Clearing it pays <b>+25</b>.</li>
+      </ol>
+      <h2>CONTROLS</h2>
+      <p>Type letters · <b>Backspace</b> delete · <b>Enter</b> climb · <b>Esc</b> pause. Mouse: Hint and Skip buttons.</p>
+      <h2>THE TWIST</h2>
+      <p>The golden letter forces you off the shortest path — clever detours win.</p>
+      <p class="scoring">Rung +10 · Golden rung +25 · Ladder +50 and +20s · Leftover seconds ×2 at the end.</p>
+    </aside>
+    <section id="board">
+      <div id="targetPanel"></div>
+      <div id="history"></div>
+      <div id="guessRow"></div>
+      <div id="hintWord"></div>
+      <div id="feedback" class="feedback"></div>
+      <div id="golden" class="golden hidden"></div>
+      <div id="buttons">
+        <button id="hintBtn" type="button">Hint (−5 pts)</button>
+        <button id="skipBtn" type="button">Skip ladder</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="overlay" class="overlay hidden"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
